@@ -2,10 +2,11 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\ArticleStatus;
+use App\Models\Article;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use App\Enums\ArticleStatus;
 
 class ArticleRequest extends FormRequest
 {
@@ -14,7 +15,11 @@ class ArticleRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        $article = $this->route('article');
+
+        return $article
+            ? $this->user()->can('update', $article)
+            : $this->user()->can('create', Article::class);
     }
 
     /**

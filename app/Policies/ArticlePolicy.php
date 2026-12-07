@@ -2,26 +2,22 @@
 
 namespace App\Policies;
 
+use App\Enums\ArticleStatus;
 use App\Models\Article;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class ArticlePolicy
 {
     /**
-     * Determine whether the user can view any models.
-     */
-    public function viewAny(User $user): bool
-    {
-        return false;
-    }
-
-    /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, Article $article): bool
+    public function view(?User $user, Article $article): bool
     {
-        return false;
+        if ($article->status === ArticleStatus::Published) {
+            return true;
+        }
+
+        return $user !== null && $this->ownsOrAdmin($user, $article);
     }
 
     /**
@@ -29,7 +25,7 @@ class ArticlePolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -37,7 +33,7 @@ class ArticlePolicy
      */
     public function update(User $user, Article $article): bool
     {
-        return false;
+        return $this->ownsOrAdmin($user, $article);
     }
 
     /**
@@ -45,22 +41,14 @@ class ArticlePolicy
      */
     public function delete(User $user, Article $article): bool
     {
-        return false;
+        return $this->ownsOrAdmin($user, $article);
     }
 
     /**
-     * Determine whether the user can restore the model.
+     * Determines whether the user is the owner of the article or an admin.
      */
-    public function restore(User $user, Article $article): bool
+    private function ownsOrAdmin(User $user, Article $article): bool
     {
-        return false;
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, Article $article): bool
-    {
-        return false;
+        return $user->isAdmin() || $user->is($article->user);
     }
 }

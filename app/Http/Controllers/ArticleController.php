@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-
 use App\Http\Requests\ArticleRequest;
 use App\Models\Article;
-
+use Illuminate\Support\Facades\Gate;
 
 class ArticleController extends Controller
 {
@@ -25,6 +24,8 @@ class ArticleController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create', Article::class);
+
         return view('articles.create');
     }
 
@@ -33,7 +34,6 @@ class ArticleController extends Controller
      */
     public function store(ArticleRequest $request)
     {
-
 
         $article = $request->user()->articles()->create($request->validated());
 
@@ -45,6 +45,8 @@ class ArticleController extends Controller
      */
     public function show(Article $article)
     {
+        Gate::authorize('view', $article);
+
         return view('articles.show', compact('article'));
     }
 
@@ -53,6 +55,8 @@ class ArticleController extends Controller
      */
     public function edit(Article $article)
     {
+        Gate::authorize('update', $article);
+
         return view('articles.edit', compact('article'));
     }
 
@@ -73,6 +77,8 @@ class ArticleController extends Controller
      */
     public function destroy(Article $article)
     {
+
+        Gate::authorize('delete', $article);
         // soft delete the article
         $article->delete();
 
