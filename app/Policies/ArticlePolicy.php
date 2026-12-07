@@ -49,6 +49,6 @@ class ArticlePolicy
      */
     private function ownsOrAdmin(User $user, Article $article): bool
     {
-        return $user->isAdmin() || $user->is($article->user);
+        return $user->isAdmin() || $article->user()->is($user);
     }
 }
