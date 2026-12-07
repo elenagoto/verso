@@ -14,7 +14,7 @@ class ArticleController extends Controller
     public function index()
     {
         // only published articles
-        $articles = Article::published()->get();
+        $articles = Article::published()->with('user')->latest()->get();
 
         return view('articles.index', compact('articles'));
     }

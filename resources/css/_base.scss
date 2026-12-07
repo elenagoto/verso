@@ -1,0 +1,71 @@
+@use 'tokens' as *;
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: $paper;
+    color: $ink;
+    font-family: $font-text;
+    font-size: $size-body;
+    line-height: $leading-body;
+    font-optical-sizing: auto;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-weight: 600;
+    line-height: $leading-tight;
+    text-wrap: balance;
+}
+
+p {
+    margin: 0 0 1em;
+}
+
+a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+        text-decoration-thickness: 2px;
+    }
+}
+
+:focus-visible {
+    outline: 2px solid $ink;
+    outline-offset: 3px;
+}
+
+.title {
+    margin-bottom: 2.5rem;
+    font-size: $size-display;
+    letter-spacing: -0.01em;
+
+    @media (max-width: $breakpoint) {
+        font-size: $size-title;
+    }
+}
+
+.link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+
+    &:hover {
+        text-decoration-thickness: 2px;
+    }
+}

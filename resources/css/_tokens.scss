@@ -1,0 +1,21 @@
+// Softened black on white: about 13:1 contrast instead of 21:1,
+// still well above WCAG AAA, and easier on tired eyes.
+$ink: #2b2b2b;
+$paper: #f4f4f2;
+$grey: #666;
+
+$font-text: var(--font-literata), Georgia, serif;
+
+$size-small: 0.875rem;
+$size-body: 1.125rem;
+$size-lead: 1.5rem;
+$size-title: 2.25rem;
+$size-display: 3rem;
+
+$leading-body: 1.6;
+$leading-tight: 1.15;
+
+$margin-width: 11rem;
+$gutter: 3rem;
+$measure: 36rem;
+$breakpoint: 48rem;
