@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Gate;
-use App\Models\User;
+use App\Enums\UserType;
+use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UserRequest;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 
 class UserController extends Controller
 {
@@ -29,6 +33,36 @@ class UserController extends Controller
         $articles = $user->articles()->published()->latest()->get();
 
         return view('users.show', compact('user', 'articles'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        Gate::authorize('create', User::class);
+
+        return view('users.create', ['types' => UserType::cases()]);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(StoreUserRequest $request)
+    {
+        $user = DB::transaction(function () use ($request) {
+            $user = User::create([
+                ...$request->validated(),
+                'password' => Str::password(),
+            ]);
+
+            Password::sendResetLink(['email' => $user->email]);
+
+            return $user;
+        });
+
+        return redirect()->route('users.index')
+            ->with('status', "Invitation sent to {$user->email}.");
     }
 
     /**
