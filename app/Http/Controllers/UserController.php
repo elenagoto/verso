@@ -62,7 +62,7 @@ class UserController extends Controller
         });
 
         return redirect()->route('users.index')
-            ->with('status', "Invitation sent to {$user->email}.");
+            ->with('status', __('Invitation sent to :email.', ['email' => $user->email]));
     }
 
     /**

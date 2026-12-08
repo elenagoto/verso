@@ -1,11 +1,15 @@
 <x-layout>
-    <h1 class="title spread__text">Articles</h1>
+    <h1 class="title spread__text">{{ __('Articles') }}</h1>
 
     @forelse ($articles as $article)
         <article class="entry">
             <p class="entry__meta spread__margin">
-                <time datetime="{{ $article->created_at->toDateString() }}">{{ $article->created_at->format('F j, Y') }}</time><br>
-                {{ $article->user->name }}
+                <time datetime="{{ $article->created_at->toDateString() }}">
+                    {{ $article->created_at->format('F j, Y') }}
+                </time><br>
+                <a href="{{ route('users.show', $article->user) }}">
+                    {{ $article->user->name }}
+                </a>
             </p>
 
             <h2 class="entry__title spread__text">
@@ -14,9 +18,11 @@
         </article>
     @empty
         <p class="spread__text">
-            No articles published yet.
+            {{ __('No articles published yet.') }}
             @auth
-                <a href="{{ route('articles.create') }}">Write the first one</a>
+                <a href="{{ route('articles.create') }}">
+                    {{ __('Write the first one') }}
+                </a>
             @endauth
         </p>
     @endforelse
