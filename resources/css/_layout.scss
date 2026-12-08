@@ -1,4 +1,4 @@
-@use 'tokens' as *;
+@use "tokens" as *;
 
 // The page is a book's verso: a wide outer margin on the left for notes
 // about the text, and one column of text at a readable measure.
@@ -54,12 +54,41 @@
         }
     }
 
+    // On a phone the margin sits above the text, so it needs room below.
+    > aside.spread__margin {
+        @media (max-width: $breakpoint) {
+            margin-bottom: 2rem;
+        }
+    }
+
     &__text {
         grid-column: 2;
 
         @media (max-width: $breakpoint) {
             grid-column: 1;
         }
+    }
+}
+
+.margin-note {
+    margin: 0.35rem 0 1.25rem;
+}
+
+.margin-actions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li + li {
+        margin-top: 0.25rem;
+    }
+}
+
+.prose {
+    hyphens: auto;
+
+    p {
+        margin: 0 0 1.25em;
     }
 }
 
