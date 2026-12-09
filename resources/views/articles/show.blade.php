@@ -36,7 +36,9 @@
 
     <article class="spread__text">
         <h1 class="title">{{ $article->title }}</h1>
-
+        @if ($article->image)
+            <img class="article-image" src="{{ $article->image }}" alt="">
+        @endif
         <div class="prose">
             @foreach (preg_split('/\R{2,}/', trim($article->content)) as $paragraph)
                 <p>{{ $paragraph }}</p>

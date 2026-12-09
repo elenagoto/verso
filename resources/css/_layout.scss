@@ -90,6 +90,23 @@
     p {
         margin: 0 0 1.25em;
     }
+    > p:first-child::first-letter {
+        float: left;
+        margin: 0.1em 0.08em 0 0;
+        font-size: 4.3em;
+        font-weight: 600;
+        line-height: 0.8;
+    }
+
+    @supports (initial-letter: 3) {
+        > p:first-child::first-letter {
+            float: none;
+            margin: 0 0.12em 0 0;
+            font-size: inherit;
+            line-height: inherit;
+            initial-letter: 3;
+        }
+    }
 }
 
 .status {
@@ -153,4 +170,12 @@
             }
         }
     }
+}
+.article-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    margin-bottom: 2.5rem;
 }
